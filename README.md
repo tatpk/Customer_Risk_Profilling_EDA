@@ -1,58 +1,69 @@
 # Customer Analytics for Credit Risk Profiling & Behavioral Segmentation
 
 ## 📌 Project Overview
-This project applies **K-Means Clustering** to segment credit card customers based on their financial behaviors, such as spending habits, cash advance usage, and repayment capacity. The goal is to provide **Actionable Business Recommendations** for risk mitigation, debt management, and revenue growth.
+
+This project applies **K-Means Clustering** to segment credit card customers based on their financial behaviors — spending habits, cash advance usage, and repayment capacity. The goal is to translate raw transactional data into **actionable business recommendations** for risk mitigation, debt management, and revenue growth.
+
+**Dataset:** 8,950 credit card customer records (spending, credit utilization, cash advance, and payment behavior metrics)
 
 **Tools & Technologies:**
-* Python (Pandas, NumPy)
-* Scikit-learn (K-Means Clustering, StandardScaler)
-* Data Visualization (Matplotlib, Seaborn)
+- Python (Pandas, NumPy)
+- Scikit-learn (K-Means Clustering, StandardScaler)
+- Data Visualization (Matplotlib, Seaborn)
+
+**Workflow:** Data preprocessing → Feature engineering → Optimal cluster selection (Elbow Method) → K-Means clustering → Cluster profiling → Business recommendation mapping
 
 ---
 
 ## Executive Summary & Actionable Recommendations
 
-### 1. กลุ่มความเสี่ยงสูง (High-Risk Revolvers: Cluster 2)
+### 1. High-Risk Revolvers (Cluster 2)
 
-* เป็นกลุ่มที่มีการใช้วงเงินเกือบเต็มวงเงิน มีการกดเงินสดสูง และมีสัดส่วนการชำระคืนต่ำกว่ากลุ่มอื่น แสดงถึงการขาดสภาพคล่องทางการเงิน
+Customers with near-maxed credit utilization, high cash advance usage, and below-average repayment ratios — signaling liquidity stress.
 
-* Recommendation: ธนาคารควรใช้ระบบแจ้งเตือน 
-และระงับการเพิ่มวงเงิน 
-พร้อมทั้งรีบนำเสนอมาตรการปรับโครงสร้างหนี้ หรือเปลี่ยนยอดหนี้บัตรเครดิตเป็นสินเชื่อเงินผ่อนรายเดือน
+**Recommendation:** Implement early-warning alerts, freeze credit limit increases, and proactively offer debt restructuring or conversion of credit card balances into fixed monthly installment loans to prevent non-performing loans (NPLs).
 
-* เพื่อป้องกันการเกิดหนี้เสีย (NPL)
+### 2. Credit-Dependent Customers (Cluster 0)
 
-## 2. กลุ่มพึ่งพาสินเชื่อ ยอดหนี้สูง (Credit-Dependent: Cluster 0)
+Customers with high outstanding balances and credit limits who still meet minimum payments, generating steady interest income for the bank.
 
-* มียอดหนี้คงค้างและวงเงินสูง มีการพึ่งพาเงินสดล่วงหน้าบ้าง แต่ยังจ่ายชำระขั้นต่ำได้ ถือเป็นกลุ่มที่สร้างรายได้จากดอกเบี้ยให้กับธนาคาร
+**Recommendation:** Monitor cash advance behavior closely; if payment delays emerge, offer debt consolidation campaigns to ease interest burden while keeping customers current on payments.
 
-* Recommendation: ควรเฝ้าระวังพฤติกรรมการกดเงินสดอย่างใกล้ชิด (Monitoring) ถ้ามีการจ่ายล่าช้า ควรเสนอแคมเปญรวมหนี้ (Debt Consolidation) 
+### 3. Responsible Customers (Cluster 1)
 
-* เพื่อช่วยบรรเทาภาระดอกเบี้ยให้ลูกค้ายังสามารถผ่อนชำระต่อไปได้
+The largest customer segment — low credit utilization, minimal cash advances, and disciplined repayment (full or above minimum).
 
-## 3. กลุ่มทั่วไป ประวัติการเงินดี (Responsible Customers: Cluster 1)
+**Recommendation:** Launch targeted promotions (cash back, bonus points) tied to spending thresholds to drive active usage and strengthen retention.
 
-* เป็นฐานลูกค้ากลุ่มใหญ่ที่สุด ใช้วงเงินน้อย ไม่ค่อยกดเงินสด และมีวินัยในการจ่ายเต็มหรือมากกว่าขั้นต่ำ
+### 4. Premium Active Customers (Cluster 3)
 
-* Recommendation: นำเสนอแคมเปญส่งเสริมการขายแบบเจาะจง (Targeted Promotions) 
-อย่างการให้ Cash Back หรือคะแนนพิเศษเมื่อมียอดใช้จ่ายถึงเกณฑ์ที่กำหนด 
+Customers with the highest purchase volumes and very low outstanding balances, typically paying in full — a key source of interchange fee revenue.
 
-* เพื่อกระตุ้นยอดการใช้จ่าย (Active Usage) และรักษาฐานลูกค้าไว้ได้
+**Recommendation:** Prioritize long-term relationship retention through VIP privileges, card tier upgrades, and cross-selling other financial products (mutual funds, home loans) to expand revenue opportunities.
 
-## 4. กลุ่มลูกค้าพรีเมียม กำลังซื้อสูง (Premium Active: Cluster 3)
-
-* มียอดรูดซื้อสินค้าสูงที่สุดและมียอดหนี้คงค้างต่ำมาก เพราะลูกค้ามักจะชำระเต็มจำนวน เป็นกลุ่มที่สร้างรายได้จากค่าธรรมเนียมการรูดบัตรได้อย่างมาก
-
-* Recommendation: ควรเน้นการรักษาความสัมพันธ์ระยะยาว (Retention) โดยการเสนอสิทธิพิเศษระดับ VIP อัปเกรดหน้าบัตร 
-และนำเสนอผลิตภัณฑ์ทางการเงินอื่นๆ (Cross-selling) เช่น กองทุนรวม สินเชื่อบ้าน
-
-* เพื่อโอกาสในการสร้างรายได้เพิ่มเติม และสามารถปรับปรุงความพึงพอใจของลูกค้า
+---
 
 ## 📈 Strategic Summary
 
 | Segment | Priority | Business Goal |
-| :--- | :---: | :--- |
-| **High-Risk Revolvers** | High | Risk Mitigation |
-| **Credit-Dependent Customers** | Medium-High | Debt Management |
-| **Responsible Customers** | Medium | Retention & Usage |
-| **Premium Active Customers** | High | Revenue Growth & Cross-sell |
+|---|---|---|
+| High-Risk Revolvers | High | Risk Mitigation |
+| Credit-Dependent Customers | Medium-High | Debt Management |
+| Responsible Customers | Medium | Retention & Usage |
+| Premium Active Customers | High | Revenue Growth & Cross-sell |
+
+---
+
+## How to Run
+
+1. Clone this repository
+2. Install dependencies: `pip install pandas numpy scikit-learn matplotlib seaborn`
+3. Open `Customer_Risk_Profiling.ipynb` in Jupyter Notebook or JupyterLab
+4. Run all cells to reproduce the clustering analysis and visualizations
+
+## Repository Contents
+
+- `Customer_Risk_Profiling.ipynb` — full analysis notebook (preprocessing, clustering, profiling)
+- `elbow_method.png` — optimal cluster selection visualization
+- `cluster_distribution.png` — customer distribution across segments
+- `cluster_profile.png` — behavioral profile comparison across clusters
