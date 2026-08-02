@@ -7,9 +7,9 @@ This project applies **K-Means Clustering** to segment credit card customers bas
 **Dataset:** 8,950 credit card customer records (spending, credit utilization, cash advance, and payment behavior metrics)
 
 **Tools & Technologies:**
-- Python (Pandas, NumPy)
-- Scikit-learn (K-Means Clustering, StandardScaler)
-- Data Visualization (Matplotlib, Seaborn)
+- Python: Pandas, NumPy
+- Scikit-learn: K-Means Clustering, StandardScaler
+- Data Visualization: Matplotlib, Seaborn
 
 **Workflow:** Data preprocessing → Feature engineering → Optimal cluster selection (Elbow Method) → K-Means clustering → Cluster profiling → Business recommendation mapping
 
